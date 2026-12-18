@@ -1,28 +1,20 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
-import { Ceu, MarcaBA, useIr, type Fala } from "@/components/cena"
-import { IconeAviao, IconeCoracao, IconeFechar, IconePontosH, IconeTelefoneCheio, Moldura, Pendente } from "@/components/kit/base"
+import { Ceu, MarcaBA, useIr } from "@/components/cena"
+import { IconeAviao, IconeCoracao, IconeFechar, IconePontosH, IconeTelefoneCheio, Moldura } from "@/components/kit/base"
 import { PrintAvaliacao } from "@/components/print"
-import { arquivo } from "@/lib/arquivos"
+import { FOTO_AMY } from "@/lib/arquivos"
 import { AVALIACOES } from "@/lib/provas"
 
-const V2 = arquivo(7)
 const CLIPE = "https://cdn.renewalrealm.net/embodiment-challenge/midia/estudio.mp4"
 // Trilha dos stories (FreePD, domínio público: "Kalimba Relaxation Music"), já com nível baixo e fades no arquivo.
 const MUSICA = "https://cdn.renewalrealm.net/embodiment-challenge/midia/stories-musica.mp3"
 const GINA = AVALIACOES[0]
 
-const FALAS_V2: Fala[] = [
-  { de: 0, texto: <>This is where <b className="text-teal-claro">new echoes</b> get made.</> },
-  { de: 2.6, texto: <>Shoes off. Phone down. Heart open.</> },
-  { de: 6.2, texto: <>Come on. Let me show you around.</> },
-]
-
 const d = (t: string) => <b className="font-bold text-teal-claro">{t}</b>
 
 type Quadro =
-  | { tipo: "v2" }
   // encaixe: foto larga (de grupo) inteira, sobre ela mesma desfocada, como o Instagram mostra foto horizontal.
   | { tipo: "foto"; img: string; escuro?: boolean; encaixe?: boolean; texto: ReactNode[]; pos?: string }
   | { tipo: "enquete"; img?: string; clipe?: boolean; pergunta: string; opcoes: [string, string]; depois?: ReactNode[] }
@@ -31,7 +23,6 @@ type Quadro =
   | { tipo: "imprensa" }
 
 const QUADROS: Quadro[] = [
-  { tipo: "v2" },
   { tipo: "foto", img: "/estudio/sala-estrelas.webp", texto: [<>Lake Orion, Michigan.</>, <>{d("A room built for one thing: feeling it.")}</>] },
   { tipo: "foto", img: "/estudio/lugar.webp", texto: [<>Your spot. A bolster. A blanket. An eye mask.</>, <>{d("Your own headphones.")}</>] },
   { tipo: "enquete", img: "/estudio/lugar.webp", pergunta: "Do I have to share my story?", opcoes: ["Out loud? No thanks", "I hope not"] },
@@ -115,10 +106,8 @@ export default function Inside() {
   const [aberto, setAberto] = useState(false)
   const [i, setI] = useState(0)
   const [t, setT] = useState(0)
-  const [dur, setDur] = useState(12)
   const [votos, setVotos] = useState<Record<number, number>>({})
   const [ligacao, setLigacao] = useState(false)
-  const v2Ref = useRef<HTMLVideoElement>(null)
   const clipeRef = useRef<HTMLVideoElement>(null)
   const musicaRef = useRef<HTMLAudioElement>(null)
   const querMusicaRef = useRef(false)
@@ -126,8 +115,8 @@ export default function Inside() {
 
   const q = QUADROS[i]
   const esperandoVoto = q.tipo === "enquete" && votos[i] === undefined
-  // Um som por vez (som-e-video, regra 10): a música entra depois do vídeo da Echo e sai quando a Amy liga.
-  const querMusica = aberto && q.tipo !== "v2" && !ligacao
+  // A música entra no toque que abre os stories e sai quando a Amy liga.
+  const querMusica = aberto && !ligacao
 
   // Rampa de volume (no iPhone o volume é só leitura: lá a música só entra e para).
   const rampa = useCallback((de: number, ate: number, ms: number, fim?: () => void) => {
@@ -186,13 +175,12 @@ export default function Inside() {
   const duracaoDo = useCallback(
     (k: number) => {
       const x = QUADROS[k]
-      if (x.tipo === "v2") return V2.link ? dur : 12
       if (x.tipo === "clipe") return 10
       if (x.tipo === "enquete") return x.depois ? 6 : 1.8
       if (x.tipo === "gina" || x.tipo === "imprensa") return 7
       return x.texto.length > 2 ? 7 : DUR_FOTO
     },
-    [dur],
+    [],
   )
 
   const avancar = useCallback(() => {
@@ -241,33 +229,10 @@ export default function Inside() {
     }
   }, [q.tipo])
 
-  useEffect(() => {
-    const v = v2Ref.current
-    if (!v) return
-    if (aberto && q.tipo === "v2") v.play().catch(() => {})
-    else v.pause()
-  }, [aberto, q.tipo])
-
   const abrir = () => {
-    // Carimba a música neste toque (regra 8): toca muda e pausa, para poder entrar sozinha depois do vídeo da Echo.
-    // Fica muda até a hora de tocar, para não disputar a saída de som com o vídeo (regra 10).
-    const m = musicaRef.current
-    if (m) {
-      m.muted = true
-      m.play()
-        .then(() => {
-          if (!querMusicaRef.current) m.pause()
-          else m.muted = false
-        })
-        .catch(() => {})
-    }
-    // play() síncrono no toque que abre os stories.
-    const v = v2Ref.current
-    if (v) {
-      v.currentTime = 0
-      v.play().catch(() => {})
-    }
-    if (!V2.link) tocarMusica()
+    // play() síncrono no toque que abre os stories (regra 1): a música entra aqui, com rampa.
+    querMusicaRef.current = true
+    tocarMusica()
     setAberto(true)
   }
 
@@ -301,24 +266,10 @@ export default function Inside() {
           if (ligacao || esperandoVoto) return
           const r = e.currentTarget.getBoundingClientRect()
           if (e.clientX - r.left < r.width * 0.3) voltar()
-          else {
-            // Saindo do vídeo da Echo num toque: a música entra no próprio toque.
-            if (q.tipo === "v2") tocarMusica()
-            avancar()
-          }
+          else avancar()
         }}>
           {/* Mídias sempre no DOM, para tocar no toque */}
           <audio ref={musicaRef} src={MUSICA} preload="auto" loop />
-          {V2.link && (
-            <video
-              ref={v2Ref}
-              src={V2.link}
-              playsInline
-              preload="auto"
-              onLoadedMetadata={(e) => setDur(Math.min(15, e.currentTarget.duration || 12))}
-              className={`absolute inset-0 h-full w-full object-cover ${q.tipo === "v2" ? "opacity-100" : "opacity-0"}`}
-            />
-          )}
           <video
             ref={clipeRef}
             src={CLIPE}
@@ -327,18 +278,6 @@ export default function Inside() {
             preload="metadata"
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${q.tipo === "clipe" || (q.tipo === "enquete" && q.clipe) ? "opacity-100" : "opacity-0"} ${q.tipo === "enquete" ? "brightness-50" : ""}`}
           />
-
-          {q.tipo === "v2" && !V2.link && (
-            // Sem o vídeo: o rótulo no lugar dele e a fala inteira fora do quadro, legível.
-            <div className="absolute inset-0 flex flex-col bg-[#070915] px-5 pt-20 pb-8">
-              <Pendente numero={V2.numero} className="min-h-0 flex-1 rounded-2xl ring-1 ring-white/10" />
-              <div className="mt-4 space-y-1.5 text-center text-[17px] font-semibold leading-snug text-white">
-                {FALAS_V2.map((l) => (
-                  <p key={l.de}>{l.texto}</p>
-                ))}
-              </div>
-            </div>
-          )}
 
           {q.tipo === "foto" && q.encaixe && (
             <div key={i} className="aparecer absolute inset-0 bg-black">
@@ -392,7 +331,6 @@ export default function Inside() {
             <Enquete key={`e${i}`} pergunta={q.pergunta} opcoes={q.opcoes} voto={votos[i] ?? null} aoVotar={(o) => { setVotos((v) => ({ ...v, [i]: o })); setT(0) }} />
           )}
           {q.tipo === "enquete" && q.depois && votos[i] !== undefined && <Textos key={`d${i}`} linhas={q.depois} />}
-          {/* The V2 video carries its own captions (burned in), so no caption overlay here. */}
 
           {/* Barras de progresso e cabeçalho */}
           <div className="absolute inset-x-0 top-0 z-10 px-2 pt-2 lg:pt-10">
@@ -432,7 +370,7 @@ export default function Inside() {
           <div className="absolute inset-x-2 top-2 z-40 lg:top-10">
             <div className="descer flex items-center gap-3 rounded-[26px] bg-[#1c1c1e]/95 p-3 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.9)] ring-1 ring-white/10 backdrop-blur-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={arquivo(8).link ?? "/estudio/amy.webp"} alt="" className="h-12 w-12 rounded-full object-cover object-top" />
+              <img src={FOTO_AMY} alt="" className="h-12 w-12 rounded-full object-cover object-top" />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[12.5px] text-white/55">mobile</span>
                 <span className="block truncate text-[17px] font-semibold text-white">Amy Davenport</span>

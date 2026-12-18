@@ -21,8 +21,8 @@ const FOTO = arquivo(8).link ?? "/estudio/amy.webp"
 const DURACAO = 85
 
 const ROTEIRO: { de: number; texto: string }[] = [
-  { de: 0, texto: "Hi, it's Amy, from Breath Ambassadors. Echo told me you made it all the way here." },
-  { de: 6, texto: "And that you breathed with me. I'm really glad." },
+  { de: 0, texto: "Hi, it's Amy, from Breath Ambassadors. I'd rather talk than type." },
+  { de: 6, texto: "You breathed with me twice today. I'm really glad." },
   { de: 10.5, texto: "I want to tell you about one hour. An hour where you get to put everything else aside and focus on yourself." },
   { de: 18.5, texto: "It's called a Discovery Consultation, and it's time set aside just for you." },
   { de: 24, texto: "You walk in, someone greets you at the door with a smile, a hug if that feels right for you, and a cup of warm tea." },

@@ -1,7 +1,8 @@
 "use client"
 
 // As escolhas dela ao longo do funil, guardadas no aparelho (nada sai daqui).
-// /echo → echo, /tonight → pessoas e noite, /journal → tentou, /breathe → notou, /salespage → jogou.
+// /tonight → pessoas e noite, /week → echo (o cartão da semana; o nome do campo ficou), /journal → tentou,
+// /pause → notou, /salespage → jogou.
 
 import { useMemo, useSyncExternalStore } from "react"
 

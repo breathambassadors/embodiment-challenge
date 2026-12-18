@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { Ceu, FotoEcho, LogoBA, Vela } from "@/components/cena"
+import { Ceu, FotoAmy, LogoBA, Vela } from "@/components/cena"
 import { PrintAvaliacao } from "@/components/print"
 import { AVALIACOES } from "@/lib/provas"
 import { useEstado, type Noite } from "@/lib/estado"
@@ -110,7 +110,7 @@ export function Vendas() {
     estado?.echo && ECHO[estado.echo] ? <>This week, {forte(`${ECHO[estado.echo]}.`)}</> : <>This week, you held it all together again.</>,
     estado?.noite ? <>At 10:47, {cuidou(estado.pessoas)}when it finally got quiet, {forte(`${NOITE[estado.noite]}.`)}</> : <>When it finally got quiet, your mind didn&apos;t.</>,
     n > 0 ? <>You&apos;ve already filled one page, with {forte(`${n} ${n === 1 ? "thing" : "things"} you've done for yourself.`)}</> : <>You&apos;ve already filled one page, with years of real work.</>,
-    estado?.notou ? <>And a few minutes ago, {forte(`${NOTOU[estado.notou]}.`)}</> : <>And a few minutes ago, you took ninety seconds just for you.</>,
+    estado?.notou ? <>And a few minutes ago, {forte(`${NOTOU[estado.notou]}.`)}</> : <>And a few minutes ago, you took thirty seconds just for you.</>,
   ]
 
   return (
@@ -350,9 +350,9 @@ export function Vendas() {
       <Secao className="bg-noite-2 pb-10">
         <Ceu qtd={70} semente={99} nebulosa deriva={false} />
         <div className="mx-auto flex max-w-[560px] flex-col items-center gap-6 text-center">
-          <FotoEcho size={96} />
+          <FotoAmy size={96} />
           <p className="font-display text-[clamp(1.25rem,5vw,1.8rem)] font-normal leading-snug text-white" style={{ textWrap: "balance" }}>
-            &ldquo;You&apos;ve spent years taking care of everyone. <span className="text-teal-claro">This hour is for you.</span> I&apos;ll be right here.&rdquo;
+            &ldquo;You&apos;ve spent years taking care of everyone. <span className="text-teal-claro">This hour is for you.</span> I&apos;d love to meet you.&rdquo;
           </p>
           <BotaoHora alvo="agenda" />
         </div>

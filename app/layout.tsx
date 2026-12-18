@@ -8,7 +8,7 @@ const mao = Caveat({ variable: "--fonte-mao", subsets: ["latin"], display: "swap
 
 export const metadata: Metadata = {
   title: "Why knowing hasn't been enough · Breath Ambassadors",
-  description: "You've tried everything to feel better. What if you've been missing something? A short walk with Echo, from Breath Ambassadors in Lake Orion, Michigan.",
+  description: "You've tried everything to feel better. What if you've been missing something? For the woman who holds everything together and still can't shut her mind off. From Breath Ambassadors in Lake Orion, Michigan.",
   robots: { index: false, follow: false },
 }
 

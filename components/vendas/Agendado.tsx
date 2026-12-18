@@ -2,20 +2,13 @@
 
 // Depois de agendar (/salespage?booked=1): a cena de confirmação. Sem seções de venda, sem calendário.
 
-import { Ceu, FotoEcho, Vela, type Fala } from "@/components/cena"
+import { Ceu, FotoAmy, Vela, type Fala } from "@/components/cena"
 import { VideoComLegenda } from "@/components/midia"
 import { arquivo } from "@/lib/arquivos"
 import { useEstado } from "@/lib/estado"
 import { linhasDaDireita } from "@/lib/linhas"
 
 const b = (t: string) => <strong className="font-semibold text-teal-claro">{t}</strong>
-
-const FALAS_V3: Fala[] = [
-  { de: 0, texto: <>Look at you. {b("You did something for you.")}</> },
-  { de: 3.9, texto: <>You don&apos;t have to be having a bad day to deserve support.</> },
-  { de: 7.7, texto: <>Keep this little promise you made to yourself.</> },
-  { de: 10.4, texto: <>{b("I'll be cheering you on.")}</> },
-]
 
 const FALAS_A3: Fala[] = [
   { de: 0, texto: <>Hi, it&apos;s Amy. Here&apos;s exactly what happens when you walk in.</> },
@@ -74,12 +67,11 @@ export function Agendado({ quando }: { quando?: string }) {
 
       <section className="relative px-5 pb-16">
         <div className="mx-auto flex max-w-[640px] flex-col items-center gap-6">
-          <VideoComLegenda arquivo={arquivo(10)} falas={FALAS_V3} duracao={12} legendaNoVideo className="h-[min(62dvh,560px)]" />
           <p className="text-center font-display text-[clamp(1.15rem,4.6vw,1.6rem)] font-normal leading-snug text-white" style={{ textWrap: "balance" }}>
             &ldquo;You don&apos;t have to be having a bad day to deserve support. Keep this little promise you made to yourself. <span className="text-teal-claro">I&apos;ll be cheering you on.</span>&rdquo;
           </p>
           <div className="flex items-center gap-2 text-[15px] text-suave">
-            <FotoEcho size={28} /> Echo
+            <FotoAmy size={32} /> Amy
           </div>
         </div>
       </section>
@@ -106,7 +98,7 @@ export function Agendado({ quando }: { quando?: string }) {
             <li><strong className="font-semibold text-white">If you start to talk yourself out of it,</strong> that&apos;s okay. Come anyway. This hour is for you.</li>
           </ul>
           <div className="mt-12 flex items-center justify-center gap-3">
-            <FotoEcho size={44} />
+            <FotoAmy size={44} />
             <p className="font-mao text-[26px] text-teal-claro">See you under the stars.</p>
           </div>
         </div>

@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { BalaoEcho, Botao, Ceu, Escolhas, FotoEcho, falaNoTempo, useIr, useTempo, type Fala, type Opcao } from "@/components/cena"
+import { Botao, Ceu, falaNoTempo, useIr, useTempo, type Fala } from "@/components/cena"
 import { CirculoDeRespirar } from "@/components/circulo"
 import { Pendente } from "@/components/kit/base"
 import { arquivo } from "@/lib/arquivos"
-import { gravar } from "@/lib/estado"
 
 const A1 = arquivo(6)
 const DURACAO = 90
@@ -26,54 +25,34 @@ const GUIA: Fala[] = [
   { de: 78, texto: <>You just made something {t("new.")}</> },
 ]
 
-const OPCOES: Opcao[] = [
-  { id: "1", forte: "My shoulders dropped." },
-  { id: "2", forte: "My mind got a little quieter." },
-  { id: "3", forte: "I felt emotional." },
-  { id: "4", forte: "I felt a little calmer." },
-  { id: "5", forte: "Honestly, not much yet." },
-]
-
-const REACOES: Record<string, string> = {
-  "1": "That's your body saying 'oh, we're allowed to do that?' Yes. You are.",
-  "2": "Ninety seconds of quiet. On a phone. Imagine what a whole evening does.",
-  "3": "That's okay. That's often what it feels like when something you've been holding finally gets a little room.",
-  "4": "A little is a lot when your body has been on duty this long.",
-  "5": "That's completely normal. One breath on a phone is one tiny echo. That's exactly why it's done in a room built for it, again and again.",
-}
-
-type Fase = "antes" | "pratica" | "pergunta"
+// No question here: it was asked in /pause. The breath is the same one, again and longer (repetition is the mechanism).
+type Fase = "antes" | "pratica" | "depois"
 
 export default function Breathe() {
   const ir = useIr("/inside")
   const [fase, setFase] = useState<Fase>("antes")
   const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const [escolha, setEscolha] = useState<string | null>(null)
-  const [convite, setConvite] = useState(false)
-  const fimRef = useRef<HTMLDivElement>(null)
+  const [passo, setPasso] = useState(0)
   const { t: tempo, acabou } = useTempo(fase === "pratica", DURACAO, A1.link ? audio : null)
 
   useEffect(() => {
     if (acabou && fase === "pratica") {
-      const id = setTimeout(() => setFase("pergunta"), 1200)
+      const id = setTimeout(() => setFase("depois"), 1200)
       return () => clearTimeout(id)
     }
   }, [acabou, fase])
 
   useEffect(() => {
-    if (fase === "pergunta") audioRef.current?.pause()
+    if (fase === "depois") audioRef.current?.pause()
   }, [fase])
 
+  // The closing lines, one at a time.
   useEffect(() => {
-    if (!escolha) return
-    const id = setTimeout(() => setConvite(true), 2600)
+    if (fase !== "depois" || passo >= 3) return
+    const id = setTimeout(() => setPasso((p) => p + 1), passo === 0 ? 500 : 3200)
     return () => clearTimeout(id)
-  }, [escolha])
-
-  useEffect(() => {
-    if (escolha) fimRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
-  }, [escolha, convite])
+  }, [fase, passo])
 
   useEffect(() => () => audioRef.current?.pause(), [])
 
@@ -106,7 +85,7 @@ export default function Breathe() {
       {fase === "antes" && (
         <div className="relative z-10 flex min-h-dvh flex-col items-center justify-center gap-6 px-6 text-center">
           <h1 className="surgir font-display text-[clamp(1.6rem,6.6vw,2.6rem)] font-normal leading-tight text-white" style={{ textWrap: "balance" }}>
-            Ninety seconds that are <span className="text-teal-claro">only yours.</span>
+            Same breath. <span className="text-teal-claro">Longer this time.</span>
           </h1>
           <p className="surgir max-w-[24rem] text-[17px] leading-snug text-texto/85" style={{ animationDelay: "200ms" }}>
             Hold the circle as you breathe in. Let go as you breathe out.
@@ -132,7 +111,7 @@ export default function Breathe() {
           </div>
           <button
             type="button"
-            onClick={() => setFase("pergunta")}
+            onClick={() => setFase("depois")}
             className="inline-flex min-h-[44px] items-center px-4 text-[14.5px] text-suave underline decoration-white/20 underline-offset-4 hover:text-texto"
           >
             Continue when you&apos;re ready
@@ -140,33 +119,26 @@ export default function Breathe() {
         </div>
       )}
 
-      {fase === "pergunta" && (
-        <div className="relative z-10 mx-auto flex max-w-[34rem] flex-col gap-5 px-5 pb-14 pt-[max(2.5rem,9dvh)]">
-          <div className="surgir flex items-center gap-3">
-            <FotoEcho size={40} />
-            <h1 className="font-display text-[clamp(1.4rem,5.8vw,2rem)] font-normal leading-tight text-white">What did you notice?</h1>
-          </div>
-          <Escolhas
-            opcoes={OPCOES}
-            escolhida={escolha}
-            aoEscolher={(id) => {
-              setEscolha(id)
-              gravar({ notou: Number(id) })
-            }}
-          />
-          {escolha && <BalaoEcho>&ldquo;{REACOES[escolha]}&rdquo;</BalaoEcho>}
-          {convite && (
+      {fase === "depois" && (
+        <div className="relative z-10 mx-auto flex min-h-dvh max-w-[34rem] flex-col items-center justify-center gap-5 px-6 py-12 text-center" aria-live="polite">
+          {passo >= 1 && (
+            <p className="surgir text-[clamp(1.35rem,5.6vw,2rem)] leading-snug text-white">
+              Twice now. <strong className="font-semibold text-teal-claro">That&apos;s how a new echo starts: again.</strong>
+            </p>
+          )}
+          {passo >= 2 && (
+            <p className="surgir text-[clamp(1.15rem,4.6vw,1.45rem)] leading-snug text-texto/90">
+              Now imagine it in a room built for it, held by a highly trained, trauma-informed team.
+            </p>
+          )}
+          {passo >= 3 && (
             <>
-              <BalaoEcho>
-                &ldquo;That was <strong className="font-semibold text-white">one new echo.</strong> Ninety seconds. Now imagine it in a room built for it, held by a highly trained, trauma-informed team.{" "}
-                <strong className="font-semibold text-white">Want to see where it happens?</strong>&rdquo;
-              </BalaoEcho>
-              <Botao onClick={ir} atraso={500} className="self-center">
+              <p className="surgir text-[clamp(1.2rem,4.8vw,1.55rem)] font-semibold leading-snug text-white">Want to see where it happens?</p>
+              <Botao onClick={ir} atraso={500}>
                 Show me the room
               </Botao>
             </>
           )}
-          <div ref={fimRef} />
         </div>
       )}
     </main>

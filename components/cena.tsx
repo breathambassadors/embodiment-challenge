@@ -1,10 +1,10 @@
 "use client"
 
 // As peças da cena do funil: o céu estrelado do teto do estúdio, a luz de vela,
-// a marca, a Echo, o balão dela, os botões, as escolhas e as falas em sequência.
+// a marca, as respostas da tela, a foto da Amy, os botões, as escolhas e as falas em sequência.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import { RETRATO_ECHO } from "@/lib/arquivos"
+import { FOTO_AMY } from "@/lib/arquivos"
 import { useRouter } from "next/navigation"
 import { comParametros } from "./parametros"
 
@@ -135,32 +135,32 @@ export function LogoBA({ className = "" }: { className?: string }) {
   )
 }
 
-// ── Echo ─────────────────────────────────────────────────────────────────────
+// ── Respostas e Amy ──────────────────────────────────────────────────────────
 
-export function FotoEcho({ size = 40, className = "" }: { size?: number; className?: string }) {
+/** A resposta da tela a um toque: texto simples, sem nome e sem foto (o funil não tem personagem-guia). */
+export function Resposta({ children, className = "", atraso = 0 }: { children: ReactNode; className?: string; atraso?: number }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={RETRATO_ECHO}
-      alt="Echo"
-      width={size}
-      height={size}
-      className={`shrink-0 rounded-full object-cover object-[50%_32%] ring-1 ring-white/15 ${className}`}
-      style={{ width: size, height: size }}
-    />
+    <div
+      className={`surgir rounded-2xl border border-white/10 border-l-teal-claro/70 border-l-[3px] bg-noite-3/70 px-4 py-3 text-[16px] leading-relaxed text-texto shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] ${className}`}
+      style={{ animationDelay: `${atraso}ms` }}
+      role="status"
+    >
+      {children}
+    </div>
   )
 }
 
-/** O balão da Echo: foto pequena, o nome em teal e a fala. */
-export function BalaoEcho({ children, className = "", atraso = 0 }: { children: ReactNode; className?: string; atraso?: number }) {
+export function FotoAmy({ size = 40, className = "" }: { size?: number; className?: string }) {
   return (
-    <div className={`surgir flex items-start gap-3 ${className}`} style={{ animationDelay: `${atraso}ms` }} role="status">
-      <FotoEcho size={38} className="mt-0.5" />
-      <div className="rounded-2xl rounded-tl-md border border-white/10 bg-noite-3/80 px-4 py-3 text-[16px] leading-relaxed text-texto shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)]">
-        <div className="mb-0.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-teal-claro">Echo</div>
-        {children}
-      </div>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={FOTO_AMY}
+      alt="Amy Davenport"
+      width={size}
+      height={size}
+      className={`shrink-0 rounded-full object-cover object-top ring-1 ring-white/15 ${className}`}
+      style={{ width: size, height: size }}
+    />
   )
 }
 

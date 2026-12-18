@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { BalaoEcho, Ceu, Vela, useIr } from "@/components/cena"
+import { Ceu, Resposta, Vela, useIr } from "@/components/cena"
+import { FOTO_AMY } from "@/lib/arquivos"
 import { IconeInstagram } from "@/components/kit/base"
 import { gravar, useEstado } from "@/lib/estado"
 import { linhasDaDireita } from "@/lib/linhas"
@@ -239,13 +240,19 @@ export default function Journal() {
 
         {fase === "lista" && (
           <>
-            <BalaoEcho atraso={600}>
-              &ldquo;This is your journal. The page called <strong className="font-semibold text-white">What is still happening</strong>{" "}
-              {temEscolhas ? "holds what you told me." : "holds what keeps coming back."}&rdquo;
-            </BalaoEcho>
-            <BalaoEcho atraso={2600}>
-              &ldquo;The other one is <strong className="font-semibold text-white">What I understand.</strong> Tap everything you&apos;ve tried, and I&apos;ll write down what each one gave you.&rdquo;
-            </BalaoEcho>
+            <Resposta atraso={600}>
+              This is your journal. The page called <strong className="font-semibold text-white">What is still happening</strong>{" "}
+              {temEscolhas ? (
+                <>
+                  already holds two lines. <strong className="font-semibold text-white">You wrote them tonight.</strong>
+                </>
+              ) : (
+                "holds what keeps coming back."
+              )}
+            </Resposta>
+            <Resposta atraso={2600}>
+              The other one is <strong className="font-semibold text-white">What I understand.</strong> Tap everything you&apos;ve tried, and each one gets written down with what it gave you.
+            </Resposta>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Everything you've tried">
               {TENTATIVAS.map((t, i) => {
                 const on = marcadas.includes(t.id)
@@ -300,17 +307,17 @@ export default function Journal() {
 
         {(fase === "echo" || fase === "aviso") && (
           // The bridge to /messages: the body wrote the other page, so the body writes the new lines,
-          // and every line there is an echo. The voice notes explain what an echo is and how a new one is made.
+          // and every line there has a name: an echo. Amy's voice notes explain what an echo is and how a new one is made.
           <div className="mx-auto flex max-w-[34rem] flex-col gap-3">
-            <BalaoEcho>
-              &ldquo;And that first page? Not wasted. <strong className="font-semibold text-white">It&apos;s what makes the other one possible.</strong>&rdquo;
-            </BalaoEcho>
-            <BalaoEcho atraso={4500}>
-              &ldquo;But your body wrote that other page. <strong className="font-semibold text-white">So your body has to write the new lines.</strong> Knowing more won&apos;t do it.&rdquo;
-            </BalaoEcho>
-            <BalaoEcho atraso={9000}>
-              &ldquo;Every line on that page is an <strong className="font-semibold text-white">echo</strong>. That&apos;s actually why they named me Echo. Let me explain.&rdquo;
-            </BalaoEcho>
+            <Resposta>
+              And that first page? Not wasted. <strong className="font-semibold text-white">It&apos;s what makes the other one possible.</strong>
+            </Resposta>
+            <Resposta atraso={4500}>
+              But your body wrote that other page. <strong className="font-semibold text-white">So your body has to write the new lines.</strong> Knowing more won&apos;t do it.
+            </Resposta>
+            <Resposta atraso={9000}>
+              Every line on that page has a name. <strong className="font-semibold text-white">It&apos;s an echo.</strong>
+            </Resposta>
           </div>
         )}
         <div ref={fimRef} />
@@ -324,16 +331,22 @@ export default function Journal() {
             className="descer w-full max-w-[420px] rounded-[22px] bg-[#2b2b33]/85 p-3.5 text-left text-white shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)] ring-1 ring-white/10 backdrop-blur-2xl"
           >
             <span className="flex items-start gap-3">
-              <IconeInstagram size={38} />
+              <span className="relative shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={FOTO_AMY} alt="" className="h-[38px] w-[38px] rounded-full object-cover object-top" />
+                <span className="absolute -bottom-1 -right-1 rounded-[6px] bg-[#2b2b33] p-[1px]">
+                  <IconeInstagram size={16} />
+                </span>
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-[15px] font-semibold">echo.breathambassadors</span>
+                  <span className="truncate text-[15px] font-semibold">Amy Davenport</span>
                   <span className="shrink-0 text-[13px] text-white/55">now</span>
                 </span>
-                <span className="block text-[15px] text-white/85">sent you a voice message</span>
+                <span className="block text-[15px] text-white/85">Hi, it&apos;s Amy. Can I ask you something?</span>
               </span>
             </span>
-            <span className="mt-3 flex min-h-[44px] items-center justify-center rounded-[14px] bg-violeta text-[16px] font-semibold">Open Echo&apos;s message</span>
+            <span className="mt-3 flex min-h-[44px] items-center justify-center rounded-[14px] bg-violeta text-[16px] font-semibold">Open Amy&apos;s message</span>
           </button>
         </div>
       )}

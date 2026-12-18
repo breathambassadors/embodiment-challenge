@@ -5,7 +5,10 @@
 // Nothing locks: any number of taps is valid, and with no taps the scene moves on by itself.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { BalaoEcho, Botao, Ceu, Escolhas, FotoEcho, Sequencia, useIr, type Linha, type Opcao } from "@/components/cena"
+import { Botao, Ceu, Escolhas, Resposta, Sequencia, useIr, type Linha, type Opcao } from "@/components/cena"
+import { SOM_AVISO } from "@/components/BotaoHome"
+import { prepararSom, tocarSom } from "@/components/som-liberado"
+import { SOM_NOTIFICACAO } from "@/lib/arquivos"
 import { IconeCamera, IconeLanterna, IconeMensagens, Moldura } from "@/components/kit/base"
 import { T } from "@/components/kit/textos"
 import { gravar, type Noite } from "@/lib/estado"
@@ -46,9 +49,9 @@ const OPCOES: (Opcao & { id: Noite })[] = [
 ]
 
 const REACOES: Record<Noite, string> = {
-  phone: "Until the noise on the screen is louder than the noise in your head. I see you.",
+  phone: "Until the noise on the screen is louder than the noise in your head.",
   wine: "One glass to turn the volume down. Your body asking for quiet the only way it knows how.",
-  tv: "Other people's voices, so you don't have to hear your own. Makes sense.",
+  tv: "Other people's voices, so you don't have to hear your own.",
   chore: "Even off the clock, you're still doing something for someone. Of course you are.",
   nothing: "Lights off, mind on. Rehearsing tomorrow, replaying today.",
 }
@@ -59,7 +62,7 @@ const CHEGADA = 600 // ms between notifications in the flood: fast enough to fee
 const SAIDA = 900 // ms the "Delivered" reply stays before the notification slides away
 
 export default function Tonight() {
-  const ir = useIr("/journal")
+  const ir = useIr("/week")
   const [fase, setFase] = useState<Fase>("intro")
   const [chegaram, setChegaram] = useState(0)
   const [respondidas, setRespondidas] = useState<number[]>([]) // in the order she tapped
@@ -73,7 +76,7 @@ export default function Tonight() {
   const noQuieto = fase === "quieto" || fase === "escuro"
   const hora = noQuieto ? "10:47" : HORAS[Math.min(respondidas.length, HORAS.length - 1)]
 
-  // Beat 1: Echo's line, then the flood.
+  // Beat 1: the framing line, then the flood.
   useEffect(() => {
     if (fase !== "intro") return
     const t = setTimeout(() => setFase("enxurrada"), 1500)
@@ -86,9 +89,23 @@ export default function Tonight() {
       const t = setTimeout(() => setFase("escolha"), 700)
       return () => clearTimeout(t)
     }
-    const t = setTimeout(() => setChegaram((n) => n + 1), chegaram === 0 ? 150 : CHEGADA)
+    const t = setTimeout(() => {
+      setChegaram((n) => n + 1)
+      // The phone actually goes off: a soft chime per message (unlocked by the home tap) and a short buzz where allowed.
+      tocarSom(SOM_AVISO)
+      try {
+        if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(35)
+      } catch {
+        /* no vibration: fine */
+      }
+    }, chegaram === 0 ? 150 : CHEGADA)
     return () => clearTimeout(t)
   }, [fase, chegaram])
+
+  // Arrived without the home tap (direct link): the chime is created here and may stay silent. Nothing locks.
+  useEffect(() => {
+    prepararSom(SOM_AVISO, SOM_NOTIFICACAO)
+  }, [])
 
   const encerrar = useCallback((semToque: boolean) => {
     setTodos(semToque)
@@ -205,8 +222,7 @@ export default function Tonight() {
           </div>
         ) : (
           <div className="relative z-10 mx-auto flex max-w-[34rem] flex-col gap-5 px-5 pb-14 pt-[max(2.5rem,8dvh)]">
-            <div className="surgir flex items-start gap-3">
-              <FotoEcho size={40} />
+            <div className="surgir">
               <h1 className="font-display text-[clamp(1.3rem,5.4vw,1.85rem)] font-normal leading-tight text-white">
                 When it finally gets quiet, <span className="text-teal-claro">what do you reach for</span> to quiet the noise in your mind?
               </h1>
@@ -219,21 +235,20 @@ export default function Tonight() {
                 gravar({ noite: id as Noite })
               }}
             />
-            {escolha && <BalaoEcho>&ldquo;{REACOES[escolha]}&rdquo;</BalaoEcho>}
+            {escolha && <Resposta>{REACOES[escolha]}</Resposta>}
             {beat >= 1 && (
-              <BalaoEcho>
-                &ldquo;Here&apos;s what I noticed. You had the time. You knew you should rest.{" "}
-                <strong className="font-semibold text-white">And your body still wouldn&apos;t let you.</strong>&rdquo;
-              </BalaoEcho>
+              <p className="surgir text-[clamp(1.15rem,4.6vw,1.4rem)] leading-snug text-white">
+                You had the time. You knew you should rest.{" "}
+                <strong className="font-semibold text-teal-claro">And your body still wouldn&apos;t let you.</strong>
+              </p>
             )}
             {beat >= 2 && (
               <>
-                <BalaoEcho>
-                  &ldquo;So maybe the problem was never that you don&apos;t know how to relax. Can I ask you something?{" "}
-                  <strong className="font-semibold text-white">What have you already tried?</strong>&rdquo;
-                </BalaoEcho>
+                <p className="surgir text-[clamp(1.15rem,4.6vw,1.4rem)] leading-snug text-white">
+                  And that&apos;s just tonight. <strong className="font-semibold text-teal-claro">What about the rest of your week?</strong>
+                </p>
                 <Botao onClick={ir} atraso={600} className="self-center">
-                  Open the journal
+                  Show me my week
                 </Botao>
               </>
             )}
@@ -278,22 +293,22 @@ export default function Tonight() {
           </div>
         </div>
 
-        {/* Echo: her line, then the prompt (it stays at the top while she answers). */}
+        {/* The framing line, then the prompt (it stays at the top while she answers). Plain text, no character. */}
         {!noQuieto && (
           <div className="relative z-20 px-3 pt-3">
             {fase === "intro" || fase === "enxurrada" ? (
-              <BalaoEcho key="a" className="px-1">
-                &ldquo;An ordinary weekday. 5:47. <strong className="font-semibold text-white">Here comes everyone.</strong>&rdquo;
-              </BalaoEcho>
+              <div key="a" className="surgir rounded-2xl bg-black/55 px-4 py-2.5 text-[16px] leading-snug text-white backdrop-blur-md" role="status">
+                An ordinary weekday. 5:47. <strong className="font-semibold">Here comes everyone.</strong>
+              </div>
             ) : (
-              <BalaoEcho key="b" className="px-1">
-                &ldquo;Tap the ones that sound like <strong className="font-semibold text-white">your</strong> evenings. Answer them like you always do.&rdquo;
+              <div key="b" className="surgir rounded-2xl bg-black/55 px-4 py-2.5 text-[16px] leading-snug text-white backdrop-blur-md" role="status">
+                Tap the ones that sound like <strong className="font-semibold">your</strong> evenings. Answer them like you always do.
                 {dica && (
                   <span className="surgir mt-1 block">
-                    &ldquo;Hard to pick? <strong className="font-semibold text-white">Usually that means all of them.</strong>&rdquo;
+                    Hard to pick? <strong className="font-semibold">Usually that means all of them.</strong>
                   </span>
                 )}
-              </BalaoEcho>
+              </div>
             )}
           </div>
         )}

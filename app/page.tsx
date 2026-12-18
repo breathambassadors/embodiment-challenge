@@ -1,10 +1,6 @@
 import { BotaoHome } from "@/components/BotaoHome"
 import AtalhoJaPassei from "@/components/AtalhoJaPassei"
 import { Ceu, MarcaBA, Vela } from "@/components/cena"
-import { RETRATO_ECHO } from "@/lib/arquivos"
-
-// Arquivo 1 (o retrato da Echo na home): enquanto não chega, a foto da folha dela.
-const retrato = RETRATO_ECHO
 
 export default function Home() {
   return (
@@ -18,21 +14,28 @@ export default function Home() {
       </header>
 
       <section className="relative z-10 flex w-full max-w-[34rem] flex-1 flex-col items-center justify-center gap-[clamp(0.9rem,2.6dvh,1.75rem)] text-center lg:max-w-[46rem]">
-        <figure className="surgir flex flex-col items-center gap-2" style={{ animationDelay: "120ms" }}>
-          <div className="relative">
-            <div aria-hidden className="absolute -inset-3 rounded-full bg-[radial-gradient(closest-side,rgb(67_214_184/0.28),transparent)]" />
-            {/* Recorte na Echo: das orelhas à plaquinha da coleira, o rosto no centro (foto 1856×2304, ela fica na metade esquerda). */}
-            <div className="relative h-[clamp(76px,14.5dvh,170px)] w-[clamp(76px,14.5dvh,170px)] overflow-hidden rounded-full ring-2 ring-teal-claro/60 ring-offset-4 ring-offset-noite">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={retrato}
-                alt="Echo, a white dog with violet eyes and a teal collar"
-                className="absolute left-0 top-[-44%] w-[136%] max-w-none"
-              />
-            </div>
+        {/* O celular que já começa a tocar: o objeto quente que anuncia /tonight (sem rosto, sem silhueta). */}
+        <div className="surgir relative" style={{ animationDelay: "120ms" }} aria-hidden>
+          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,rgb(243_181_98/0.22),transparent)]" />
+          <div className="relative flex h-[clamp(92px,17dvh,190px)] w-[clamp(50px,9.3dvh,104px)] flex-col items-center rounded-[clamp(10px,1.9dvh,20px)] border border-white/20 bg-[linear-gradient(180deg,#f4c39a,#bd8aa6_60%,#4c4f86)] px-[9%] pt-[11%] shadow-[0_12px_30px_-8px_rgb(0_0_0/0.8)]">
+            <span className="font-semibold leading-none text-white drop-shadow-sm" style={{ fontSize: "clamp(11px,2.3dvh,24px)" }}>5:47</span>
+            <span className="mt-[12%] flex w-full flex-col gap-[clamp(2px,0.5dvh,5px)]">
+              {[0, 1, 2].map((k) => (
+                <span key={k} className="tocar-aviso block h-[clamp(7px,1.45dvh,15px)] w-full rounded-[3px] bg-white/70" style={{ animationDelay: `${700 + k * 380}ms` }} />
+              ))}
+            </span>
+            <span className="absolute -right-2 -top-2 flex h-[clamp(18px,3dvh,30px)] min-w-[clamp(18px,3dvh,30px)] items-center justify-center rounded-full bg-[#ff3b30] px-1 font-semibold text-white shadow" style={{ fontSize: "clamp(10px,1.7dvh,16px)" }}>
+              11
+            </span>
           </div>
-          <figcaption className="font-mao text-[22px] leading-none text-teal-claro">Echo</figcaption>
-        </figure>
+        </div>
+
+        <p
+          className="surgir max-w-[30rem] font-display text-[clamp(0.98rem,min(4.2vw,2.4dvh),1.25rem)] leading-snug text-teal-claro"
+          style={{ animationDelay: "200ms", textWrap: "balance" }}
+        >
+          For the woman who holds everything together <strong className="font-semibold text-white">and still can&apos;t shut her mind off.</strong>
+        </p>
 
         <h1
           className="surgir font-display text-[clamp(1.45rem,min(6.4vw,4.6dvh),2.5rem)] lg:text-[clamp(2rem,5.4dvh,3.4rem)] font-normal leading-[1.14] tracking-[-0.01em] text-white"
@@ -52,8 +55,7 @@ export default function Home() {
           className="surgir max-w-[30rem] text-[clamp(1rem,min(4.3vw,2.5dvh),1.25rem)] leading-snug text-texto/85"
           style={{ animationDelay: "380ms", textWrap: "pretty" }}
         >
-          You&apos;ve done the therapy and read the books. Echo will show you{" "}
-          <strong className="font-semibold text-white">why knowing hasn&apos;t been enough.</strong>
+          About 10 minutes. A few taps. <strong className="font-semibold text-white">And 30 seconds just for you.</strong>
         </p>
       </section>
 
@@ -64,12 +66,12 @@ export default function Home() {
             <rect x="3" y="14" width="4" height="7" rx="1.5" />
             <rect x="17" y="14" width="4" height="7" rx="1.5" />
           </svg>
-          Turn your sound on. Echo speaks softly.
+          Turn your sound on. Your phone&apos;s about to get busy.
         </p>
         <BotaoHome
           className="inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-violeta px-6 py-2 text-[clamp(16px,4.5vw,18px)] font-semibold leading-tight tracking-wide text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.16)] transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.98]"
         >
-          Echo, Show Me What I&apos;m Missing
+          Show Me What I&apos;m Missing
         </BotaoHome>
         <AtalhoJaPassei className="inline-flex min-h-[44px] items-center px-3 text-[14px] text-suave underline decoration-white/20 underline-offset-4 hover:text-texto">
           I&apos;ve been here before

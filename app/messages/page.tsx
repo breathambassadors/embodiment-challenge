@@ -4,33 +4,33 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useIr, type Fala } from "@/components/cena"
 import { IconeCamera, IconeEmoji, IconeImagem, IconeInfo, IconeMicrofone, IconePausa, IconePlay, IconeTelefone, IconeVideo, IconeVoltar, Moldura, Pendente, formatarDuracao } from "@/components/kit/base"
 import { T } from "@/components/kit/textos"
-import { arquivo, RETRATO_ECHO, type Arquivo } from "@/lib/arquivos"
+import { arquivo, FOTO_AMY, type Arquivo } from "@/lib/arquivos"
 import { useEstado, type Noite } from "@/lib/estado"
 
 // ── As notas de voz ──────────────────────────────────────────────────────────
 
 type IdNota = "vn1" | "vn2" | "vn3"
 
+// Amy's three voice notes (FILES 13, 14 and 15). Until she records them, each shows its full transcript.
 const NOTAS: Record<IdNota, { arquivo: Arquivo; duracao: number; falas: Fala[] }> = {
   vn1: {
-    arquivo: arquivo(3),
-    duracao: 48,
+    arquivo: arquivo(13),
+    duracao: 45,
     falas: [
       { de: 0, texto: "An echo is a sound that keeps coming back, long after whatever made it is gone." },
-      { de: 6.8, texto: "They named me after what I help people hear in themselves." },
-      { de: 10.4, texto: "Like the things on your right page. The racing mind. The yes you didn't mean." },
-      { de: 16, texto: "Those aren't flaws. They're echoes." },
-      { de: 19, texto: "Something happened, a long time ago, maybe over and over. And your body learned a pattern from it." },
-      { de: 25.8, texto: "Maybe it was 'hold everything together.' Maybe it was 'my needs come last.'" },
-      { de: 31.8, texto: "Back then, it protected you." },
-      { de: 34.1, texto: "Now it keeps coming back on its own. Before you can think. And it's played so long it feels like the truth about who you are." },
-      { de: 42.2, texto: "It isn't." },
-      { de: 43.4, texto: "What happened to you is part of your story. But it is not your identity." },
+      { de: 7, texto: "That's what's on your second page. The racing mind. The yes you didn't mean." },
+      { de: 12, texto: "Those aren't flaws. They're echoes." },
+      { de: 15, texto: "Something happened, a long time ago, maybe over and over. And your body learned a pattern from it." },
+      { de: 22, texto: "Maybe it was 'hold everything together.' Maybe it was 'my needs come last.'" },
+      { de: 28, texto: "Back then, it protected you." },
+      { de: 30, texto: "Now it keeps coming back on its own. Before you can think. And it's played so long it feels like the truth about who you are." },
+      { de: 38, texto: "It isn't." },
+      { de: 39, texto: "What happened to you is part of your story. But it is not your identity." },
     ],
   },
   vn2: {
-    arquivo: arquivo(4),
-    duracao: 33,
+    arquivo: arquivo(14),
+    duracao: 40,
     falas: [
       { de: 0, texto: "Here's the thing about an echo." },
       { de: 4, texto: "You can know exactly where it comes from. You can name the wall it bounced off." },
@@ -39,19 +39,20 @@ const NOTAS: Record<IdNota, { arquivo: Arquivo; duracao: number; falas: Fala[] }
       { de: 17, texto: "Echoes live in the part that reacts before you think." },
       { de: 21, texto: "That part didn't learn its patterns by being told. It learned them by feeling them. Again and again." },
       { de: 27, texto: "So that's the only way it learns new ones." },
+      { de: 32, texto: "Those thirty seconds we just did? That was a tiny new one." },
     ],
   },
   vn3: {
-    arquivo: arquivo(5),
-    duracao: 35,
+    arquivo: arquivo(15),
+    duracao: 38,
     falas: [
-      { de: 0, texto: "You make a new echo by creating a new feeling and a new pattern in your body. Safe. Calm. Allowed to rest." },
-      { de: 9.3, texto: "And then you feel it again. And again." },
-      { de: 12.1, texto: "In a place built for it, with people taking care of you while you do." },
-      { de: 16.3, texto: "Until the new one is the one that comes back on its own." },
-      { de: 19.5, texto: "We call it Echo Rewiring. Discover the old echoes. Rewire them. Embody the new ones." },
-      { de: 26.1, texto: "And don't believe me. Feel one. Right now." },
-      { de: 29.3, texto: "Amy, the woman who created all this right here in Lake Orion, recorded ninety seconds for you." },
+      { de: 0, texto: "You make a new echo by creating a new feeling in your body. Safe. Calm. Allowed to rest." },
+      { de: 8, texto: "And then you feel it again. And again." },
+      { de: 11, texto: "In a place built for it, with people taking care of you while you do." },
+      { de: 15, texto: "Until the new one is the one that comes back on its own." },
+      { de: 18, texto: "We call it Echo Rewiring. Discover the old echoes. Rewire them. Embody the new ones." },
+      { de: 25, texto: "You already felt a tiny one. Let's do it again. Longer this time." },
+      { de: 31, texto: "Ninety seconds. Same breath. That's how it starts. Again." },
     ],
   },
 }
@@ -177,14 +178,24 @@ type Passo =
   | { tipo: "final" }
 
 const ROTEIRO: Passo[] = [
-  { tipo: "texto", texto: "Okay. Your body wrote that page." },
-  { tipo: "texto", texto: "To write something new on it, first you need to know what an echo is." },
+  { tipo: "texto", texto: "Hi, it's Amy. From the thirty seconds." },
+  { tipo: "texto", texto: "Before anything else. How are you? Really." },
+  {
+    tipo: "escolha",
+    opcoes: [
+      { t: "Honestly? Tired.", r: "I believe you. The kind of tired sleep doesn't fix." },
+      { t: "I'm fine.", r: "That's what we all say. You don't have to be fine here." },
+      { t: "Nobody's asked me that in a while.", r: "Then I'm really glad I did." },
+    ],
+  },
+  { tipo: "texto", texto: "That second page in your journal. The one that still reads the same." },
+  { tipo: "texto", texto: "I want to tell you what an echo is." },
   { tipo: "audio", id: "vn1" },
   {
     tipo: "escolha",
     opcoes: [
       { t: "That's exactly it.", r: "I know. You've been carrying it a long time." },
-      { t: "So it was never willpower?", r: "Never. Look at your left page. You have more willpower than anyone I know." },
+      { t: "So it was never willpower?", r: "Never. Look at your first page. That's more willpower than most people ever use." },
       { t: "Then why didn't understanding it help?", r: "Best question you could ask. Listen." },
     ],
   },
@@ -214,7 +225,7 @@ const NOITE: Record<Noite | "nada", string> = {
   nada: "Even the way you try to quiet the noise is an echo. Your body asking for quiet the only way it learned how.",
 }
 
-type Msg = { n: number; de: "echo" | "eu"; tipo: "texto" | "audio" | "foto" | "cartao"; texto?: string; audio?: IdNota }
+type Msg = { n: number; de: "amy" | "eu"; tipo: "texto" | "audio" | "foto" | "cartao"; texto?: string; audio?: IdNota }
 
 export default function Mensagens() {
   const ir = useIr("/breathe")
@@ -296,11 +307,11 @@ export default function Mensagens() {
       depois(leitura + 450 + espera, () => {
         setDigitando(false)
         if (p.tipo === "audio") {
-          somar({ de: "echo", tipo: "audio", audio: p.id })
+          somar({ de: "amy", tipo: "audio", audio: p.id })
           if (NOTAS[p.id].arquivo.link) setTocando(p.id)
-        } else if (p.tipo === "foto") somar({ de: "echo", tipo: "foto" })
-        else if (p.tipo === "cartao") somar({ de: "echo", tipo: "cartao" })
-        else somar({ de: "echo", tipo: "texto", texto })
+        } else if (p.tipo === "foto") somar({ de: "amy", tipo: "foto" })
+        else if (p.tipo === "cartao") somar({ de: "amy", tipo: "cartao" })
+        else somar({ de: "amy", tipo: "texto", texto })
         setPasso((x) => x + 1)
       })
     }
@@ -315,7 +326,7 @@ export default function Mensagens() {
       setTimeout(() => setDigitando(true), 700)
       setTimeout(() => {
         setDigitando(false)
-        somar({ de: "echo", tipo: "texto", texto: e.r })
+        somar({ de: "amy", tipo: "texto", texto: e.r })
         setPasso((x) => x + 1)
       }, 2000)
     },
@@ -361,11 +372,11 @@ export default function Mensagens() {
           </span>
           <span className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={RETRATO_ECHO} alt="" className="h-9 w-9 rounded-full object-cover object-[50%_30%]" />
+            <img src={FOTO_AMY} alt="" className="h-9 w-9 rounded-full object-cover object-top" />
             <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#30c85e]" />
           </span>
           <span className="min-w-0 flex-1 leading-tight">
-            <span className="block truncate text-[16px] font-semibold text-black">Echo</span>
+            <span className="block truncate text-[16px] font-semibold text-black">Amy Davenport</span>
             <span className="block truncate text-[12.5px] text-black/50">{T.ativo}</span>
           </span>
           <span className="flex items-center gap-4 pr-2 text-black" aria-hidden>
@@ -379,10 +390,10 @@ export default function Mensagens() {
           {/* O topo da conversa: o perfil dela */}
           <div className="mb-4 flex flex-col items-center text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={RETRATO_ECHO} alt="Echo" className="h-[86px] w-[86px] rounded-full object-cover object-[50%_30%]" />
-            <div className="mt-2 text-[17px] font-semibold text-black">Echo</div>
-            <div className="text-[13.5px] text-black/55">echo.breathambassadors · Instagram</div>
-            <div className="text-[13.5px] text-black/55">Breath Ambassadors</div>
+            <img src={FOTO_AMY} alt="Amy Davenport" className="h-[86px] w-[86px] rounded-full object-cover object-top" />
+            <div className="mt-2 text-[17px] font-semibold text-black">Amy Davenport</div>
+            <div className="text-[13.5px] text-black/55">Breath Ambassadors · Lake Orion, MI</div>
+            <div className="text-[13.5px] text-black/55">Instagram</div>
             <span className="mt-3 rounded-lg bg-[#efefef] px-4 py-1.5 text-[13.5px] font-semibold text-black">View profile</span>
           </div>
           <div className="mb-2 text-center text-[12px] font-medium text-black/45">{T.hoje} 10:52 PM</div>
@@ -394,7 +405,7 @@ export default function Mensagens() {
               return (
                 <div key={m.n} className="entrar-kit flex flex-col items-end">
                   <div className="max-w-[76%] rounded-[22px] bg-[linear-gradient(135deg,#7638fa,#5b51d8_45%,#3b6cf5)] px-3.5 py-2 text-[15.5px] leading-snug text-white">{m.texto}</div>
-                  {m.n === ultimaMinha && (msgs[msgs.length - 1]?.de === "echo" || digitando || final === "enviado") && (
+                  {m.n === ultimaMinha && (msgs[msgs.length - 1]?.de === "amy" || digitando || final === "enviado") && (
                     <div className="entrar-kit mt-0.5 pr-1 text-[12px] text-black/45" style={{ animationDelay: "500ms" }}>
                       {T.visto}
                     </div>
@@ -407,7 +418,7 @@ export default function Mensagens() {
                 <span className="w-7 shrink-0">
                   {fimDoGrupo && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={RETRATO_ECHO} alt="" className="h-7 w-7 rounded-full object-cover object-[50%_30%]" />
+                    <img src={FOTO_AMY} alt="" className="h-7 w-7 rounded-full object-cover object-top" />
                   )}
                 </span>
                 {m.tipo === "texto" && <div className="max-w-[76%] rounded-[22px] bg-[#efefef] px-3.5 py-2 text-[15.5px] leading-snug text-black">{m.texto}</div>}
@@ -442,7 +453,7 @@ export default function Mensagens() {
           {digitando && (
             <div className="entrar-kit flex items-end gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={RETRATO_ECHO} alt="" className="h-7 w-7 rounded-full object-cover object-[50%_30%]" />
+              <img src={FOTO_AMY} alt="" className="h-7 w-7 rounded-full object-cover object-top" />
               <div className="flex gap-1 rounded-[22px] bg-[#efefef] px-4 py-3.5" aria-label={T.digitando}>
                 {[0, 1, 2].map((i) => (
                   <span key={i} className="pontinho-kit h-2 w-2 rounded-full bg-black/40" style={{ animationDelay: `${i * 0.15}s` }} />
