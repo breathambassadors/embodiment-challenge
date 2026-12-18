@@ -41,7 +41,7 @@ export default function Home() {
           className="surgir font-display text-[clamp(1.45rem,min(6.4vw,4.6dvh),2.5rem)] lg:text-[clamp(2rem,5.4dvh,3.4rem)] font-normal leading-[1.14] tracking-[-0.01em] text-white"
           style={{ animationDelay: "220ms", textWrap: "balance" }}
         >
-          You&apos;ve tried everything to feel better. <span className="block text-teal-claro">What if you&apos;ve been missing something?</span>
+          You&apos;ve tried everything. <span className="block text-teal-claro">Except one thing.</span>
         </h1>
 
         <p
