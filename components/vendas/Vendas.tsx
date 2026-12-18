@@ -83,15 +83,15 @@ const RECEBE: [string, string][] = [
 // video: laço mudo que toca sozinho (autoPlay muted playsInline); img vira o pôster enquanto carrega.
 const PORTA: { img: string; video?: string; texto: ReactNode; pos?: string }[] = [
   { img: "/estudio/sala-cortinas.webp", texto: <>You walk up. {forte("Someone's already at the door.")}</> },
-  { img: "/estudio/cha.webp", video: "/midia/cha-loop.mp4", texto: <>{forte("Tea's ready.")} Welcome, get comfy.</> },
+  { img: "/estudio/cha.webp", video: "https://cdn.renewalrealm.net/embodiment-challenge/midia/cha-loop.mp4", texto: <>{forte("Tea's ready.")} Welcome, get comfy.</> },
   { img: "/estudio/amy.webp", texto: <>One person. One hour. {forte("Only you.")}</>, pos: "50% 30%" },
   { img: "/estudio/sala-estrelas.webp", texto: <>Then we walk you through the room {forte("where new echoes get made.")}</> },
   { img: "/estudio/lugar.webp", texto: <>Your future spot, if you want it. {forte("Ask us anything.")}</> },
 ]
 
 const VIDEOS = [
-  { nome: "Gina", src: "/midia/depoimento-gina.mp4" },
-  { nome: "Chris", src: "/midia/depoimento-chris.mp4" },
+  { nome: "Gina", src: "https://cdn.renewalrealm.net/embodiment-challenge/midia/depoimento-gina.mp4" },
+  { nome: "Chris", src: "https://cdn.renewalrealm.net/embodiment-challenge/midia/depoimento-chris.mp4" },
 ]
 
 /** "after answering 3 people, ": quantas notificações ela respondeu em /tonight (vazio se não há registro). */

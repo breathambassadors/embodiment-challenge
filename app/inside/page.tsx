@@ -8,9 +8,9 @@ import { arquivo } from "@/lib/arquivos"
 import { AVALIACOES } from "@/lib/provas"
 
 const V2 = arquivo(7)
-const CLIPE = "/midia/estudio.mp4"
+const CLIPE = "https://cdn.renewalrealm.net/embodiment-challenge/midia/estudio.mp4"
 // Trilha dos stories (FreePD, domínio público: "Kalimba Relaxation Music"), já com nível baixo e fades no arquivo.
-const MUSICA = "/midia/stories-musica.mp3"
+const MUSICA = "https://cdn.renewalrealm.net/embodiment-challenge/midia/stories-musica.mp3"
 const GINA = AVALIACOES[0]
 
 const FALAS_V2: Fala[] = [
