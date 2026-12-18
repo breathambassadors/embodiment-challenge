@@ -126,11 +126,11 @@ export default function Journal() {
   const REVELA: { t: ReactNode; pausa?: number }[] = [
     { t: <>Look at your first page. {forteR(`${n} ${n === 1 ? "thing" : "things"} you've done for yourself.`)}</> },
     { t: <>Each one taught you something real. That was brave work.</> },
-    { t: <>And all of it lives in one place: {forteR("what you understand.")}</>, pausa: 1000 },
+    { t: <>And all of it lives in one place: {forteR("what you understand.")}</>, pausa: 2500 },
     { t: <>Now look at the other page. {forteR("What is still happening.")}</> },
     { t: <>Years of work. Maybe decades. {forteR("This page still reads the same.")}</> },
     { t: <>Not because you did it wrong.</> },
-    { t: <>Because this page isn&apos;t written by what you know. {forteR("It's written by your body, before you can even think.")}</>, pausa: 1800 },
+    { t: <>Because this page isn&apos;t written by what you know. {forteR("It's written by your body, before you can even think.")}</>, pausa: 3500 },
   ]
   const PASSO_CABECA = 2
   const PASSO_CORPO = 6
@@ -142,19 +142,19 @@ export default function Journal() {
     const t = setTimeout(() => {
       if (passo + 1 < total) setPasso(passo + 1)
       else setFase("virada")
-    }, 2300 + pausaAtual)
+    }, 3800 + pausaAtual) // time to read each line and think about it (client asked for more)
     return () => clearTimeout(t)
   }, [fase, passo, total, pausaAtual])
 
   useEffect(() => {
     if (fase === "virada") {
-      const a = setTimeout(() => setBatida(1), 1600)
-      const b = setTimeout(() => setBatida(2), 3400)
-      const c = setTimeout(() => setFase("echo"), 6600)
+      const a = setTimeout(() => setBatida(1), 2500)
+      const b = setTimeout(() => setBatida(2), 5000)
+      const c = setTimeout(() => setFase("echo"), 9500)
       return () => [a, b, c].forEach(clearTimeout)
     }
     if (fase === "echo") {
-      const t = setTimeout(() => setFase("aviso"), 10500) // three bubbles, one after another
+      const t = setTimeout(() => setFase("aviso"), 14000) // three bubbles, one after another
       return () => clearTimeout(t)
     }
   }, [fase])
@@ -305,10 +305,10 @@ export default function Journal() {
             <BalaoEcho>
               &ldquo;And that first page? Not wasted. <strong className="font-semibold text-white">It&apos;s what makes the other one possible.</strong>&rdquo;
             </BalaoEcho>
-            <BalaoEcho atraso={3200}>
+            <BalaoEcho atraso={4500}>
               &ldquo;But your body wrote that other page. <strong className="font-semibold text-white">So your body has to write the new lines.</strong> Knowing more won&apos;t do it.&rdquo;
             </BalaoEcho>
-            <BalaoEcho atraso={6800}>
+            <BalaoEcho atraso={9000}>
               &ldquo;Every line on that page is an <strong className="font-semibold text-white">echo</strong>. That&apos;s actually why they named me Echo. Let me explain.&rdquo;
             </BalaoEcho>
           </div>
