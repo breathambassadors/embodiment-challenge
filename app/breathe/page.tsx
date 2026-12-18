@@ -158,7 +158,7 @@ export default function Breathe() {
           {convite && (
             <>
               <BalaoEcho>
-                &ldquo;That was <strong className="font-semibold text-white">one new echo.</strong> Ninety seconds. Now imagine it in a room built for it, held by people who know what they&apos;re doing.{" "}
+                &ldquo;That was <strong className="font-semibold text-white">one new echo.</strong> Ninety seconds. Now imagine it in a room built for it, held by a highly trained, trauma-informed team.{" "}
                 <strong className="font-semibold text-white">Want to see where it happens?</strong>&rdquo;
               </BalaoEcho>
               <Botao onClick={ir} atraso={500} className="self-center">
