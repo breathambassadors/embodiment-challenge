@@ -14,22 +14,6 @@ export default function Home() {
       </header>
 
       <section className="relative z-10 flex w-full max-w-[34rem] flex-1 flex-col items-center justify-center gap-[clamp(0.9rem,2.6dvh,1.75rem)] text-center lg:max-w-[46rem]">
-        {/* O celular que já começa a tocar: o objeto quente que anuncia /tonight (sem rosto, sem silhueta). */}
-        <div className="surgir relative" style={{ animationDelay: "120ms" }} aria-hidden>
-          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,rgb(243_181_98/0.22),transparent)]" />
-          <div className="relative flex h-[clamp(92px,17dvh,190px)] w-[clamp(50px,9.3dvh,104px)] flex-col items-center rounded-[clamp(10px,1.9dvh,20px)] border border-white/20 bg-[linear-gradient(180deg,#f4c39a,#bd8aa6_60%,#4c4f86)] px-[9%] pt-[11%] shadow-[0_12px_30px_-8px_rgb(0_0_0/0.8)]">
-            <span className="font-semibold leading-none text-white drop-shadow-sm" style={{ fontSize: "clamp(11px,2.3dvh,24px)" }}>5:47</span>
-            <span className="mt-[12%] flex w-full flex-col gap-[clamp(2px,0.5dvh,5px)]">
-              {[0, 1, 2].map((k) => (
-                <span key={k} className="tocar-aviso block h-[clamp(7px,1.45dvh,15px)] w-full rounded-[3px] bg-white/70" style={{ animationDelay: `${700 + k * 380}ms` }} />
-              ))}
-            </span>
-            <span className="absolute -right-2 -top-2 flex h-[clamp(18px,3dvh,30px)] min-w-[clamp(18px,3dvh,30px)] items-center justify-center rounded-full bg-[#ff3b30] px-1 font-semibold text-white shadow" style={{ fontSize: "clamp(10px,1.7dvh,16px)" }}>
-              11
-            </span>
-          </div>
-        </div>
-
         <p
           className="surgir max-w-[30rem] font-display text-[clamp(0.98rem,min(4.2vw,2.4dvh),1.25rem)] leading-snug text-teal-claro"
           style={{ animationDelay: "200ms", textWrap: "balance" }}

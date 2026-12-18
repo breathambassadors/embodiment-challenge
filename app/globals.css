@@ -104,13 +104,8 @@ body {
 }
 
 /* Home: the little phone's notifications drop in, one after another. */
-@keyframes tocar-aviso {
-  from { opacity: 0; transform: translateY(-60%) scale(0.9); }
-  to { opacity: 1; transform: none; }
-}
 
 .surgir { animation: surgir 0.7s var(--ease-calma) both; }
-.tocar-aviso { animation: tocar-aviso 0.45s var(--ease-calma) both; }
 .aparecer { animation: aparecer 0.9s ease-out both; }
 .legenda { animation: aparecer 0.22s ease-out both; }
 .subir-livro { animation: subir-livro 0.9s var(--ease-calma) both; }
