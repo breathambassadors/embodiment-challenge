@@ -80,11 +80,11 @@ export default function Semana() {
             <div className="surgir mt-2 flex flex-col gap-1.5 text-[clamp(1.15rem,4.6vw,1.4rem)] leading-snug text-white">
               <p>You don&apos;t have to fix any of that tonight.</p>
               <p className="surgir" style={{ animationDelay: "1400ms" }}>
-                But before anything else, <strong className="font-semibold text-teal-claro">feel something different.</strong> It takes 30 seconds.
+                Instead, I&apos;d invite you to <strong className="font-semibold text-teal-claro">let yourself feel something different.</strong> It takes 30 seconds.
               </p>
             </div>
             <Botao onClick={ir} atraso={2400} className="self-center">
-              Give me 30 seconds
+              Show me
             </Botao>
           </>
         )}
