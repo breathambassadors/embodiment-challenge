@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noite: #0a0c1a;
+  --color-noite-2: #12162b;
+  --color-noite-3: #1b2040;
+  --color-teal: #00ab8e;
+  --color-teal-claro: #43d6b8;
+  --color-violeta: #7f39d4;
+  --color-violeta-claro: #b58cf0;
+  --color-vela: #f3b562;
+  --color-papel: #f4eee2;
+  --color-papel-2: #ebe2d0;
+  --color-tinta: #23324a;
+  --color-texto: #ece8f4;
+  --color-suave: #a9a6bf;
+
+  --font-display: var(--fonte-display), "Trebuchet MS", sans-serif;
+  --font-sans: var(--fonte-texto), system-ui, sans-serif;
+  --font-mao: var(--fonte-mao), "Bradley Hand", cursive;
+
+  --ease-calma: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:root {
+  --kit-destaque: #43d6b8;
+  --kit-pendente-fundo: #0f1428;
+  --kit-bancada: #0a0c1a;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-noite);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-noite);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(127 57 212 / 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violeta-claro);
+  outline-offset: 3px;
+}
+
+/* ── Movimento: só transform e opacity ─────────────────────────────── */
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes subir-livro {
+  from { opacity: 0; transform: translateY(60px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes onda {
+  0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes cintilar {
+  0%, 100% { opacity: var(--o, 0.6); }
+  50% { opacity: 0.15; }
+}
+@keyframes deriva {
+  from { transform: translateY(0); }
+  to { transform: translateY(-14px); }
+}
+@keyframes chama {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes descer {
+  from { opacity: 0; transform: translateY(-110%); }
+  to { opacity: 1; transform: none; }
+}
+/* /tonight: the answered notification slides away to the right after "Delivered". */
+@keyframes deslizar-fora {
+  to { opacity: 0; transform: translateX(110%); }
+}
+@keyframes escrever {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes acender {
+  0% { opacity: 0.25; transform: scale(0.8); }
+  60% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes virar-ingresso {
+  from { opacity: 0; transform: translateY(18px) rotate(-3deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+.surgir { animation: surgir 0.7s var(--ease-calma) both; }
+.aparecer { animation: aparecer 0.9s ease-out both; }
+.legenda { animation: aparecer 0.22s ease-out both; }
+.subir-livro { animation: subir-livro 0.9s var(--ease-calma) both; }
+.descer { animation: descer 0.45s var(--ease-calma) both; }
+.deslizar-fora { animation: deslizar-fora 0.4s ease-in 0.5s both; }
+.escrever { animation: escrever 0.8s var(--ease-calma) both; }
+.acender { animation: acender 0.9s var(--ease-calma) both; }
+.virar-ingresso { animation: virar-ingresso 0.8s var(--ease-calma) both; }
+.deriva { animation: deriva 9s ease-out both; }
+.chama { animation: chama 3.2s ease-in-out 4; }
+.onda-anim { animation: onda 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+/* Entra ao rolar (só onde o navegador sabe; nos outros, já aparece pronto). */
+@supports (animation-timeline: view()) {
+  .ao-ver {
+    animation: surgir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ao-ver { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }
+
+/* O trilho das quatro semanas (/salespage) */
+.eco-trilho { -webkit-appearance: none; appearance: none; height: 44px; background: transparent; cursor: pointer; touch-action: pan-y; }
+.eco-trilho::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #43d6b8, rgb(255 255 255 / 0.18)); }
+.eco-trilho::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #43d6b8, rgb(255 255 255 / 0.18)); }
+.eco-trilho::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 999px; background: #f7f1e4; border: 3px solid #43d6b8; box-shadow: 0 4px 14px rgb(0 0 0 / 0.5); }
+.eco-trilho::-moz-range-thumb { width: 26px; height: 26px; border-radius: 999px; background: #f7f1e4; border: 3px solid #43d6b8; box-shadow: 0 4px 14px rgb(0 0 0 / 0.5); }
+.eco-trilho:focus-visible { outline: 2px solid #43d6b8; outline-offset: 4px; border-radius: 8px; }
+
+/* /salespage?booked=1: a página de vendas não aparece enquanto a tela de agendado entra. */
+html.agendado .so-vendas {
+  visibility: hidden;
+}
