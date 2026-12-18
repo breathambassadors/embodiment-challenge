@@ -121,7 +121,7 @@ export default function Pausa() {
             Thirty seconds. <span className="text-teal-claro">Nothing to fix.</span>
           </h1>
           <p className="surgir max-w-[24rem] text-[17px] leading-snug text-texto/90" style={{ animationDelay: "250ms", textWrap: "balance" }}>
-            <strong className="font-semibold text-white">Amy Davenport</strong>, a certified breathwork facilitator in Lake Orion, Michigan, will breathe with you.
+            <strong className="font-semibold text-white">Amy Davenport</strong>, a certified 9D Breathwork Master Facilitator and founder of Breath Ambassadors in Lake Orion, MI, will breathe with you.
           </p>
           <p className="surgir max-w-[24rem] text-[16px] leading-snug text-suave" style={{ animationDelay: "450ms" }}>
             Hold the circle as you breathe in. Let go as you breathe out.
