@@ -45,13 +45,6 @@ export default function Home() {
         </h1>
 
         <p
-          className="surgir max-w-[30rem] font-display text-[clamp(1rem,min(4.4vw,2.5dvh),1.4rem)] leading-snug text-white/90"
-          style={{ animationDelay: "300ms", textWrap: "balance" }}
-        >
-          You didn&apos;t think your way into this. <span className="block text-teal-claro">You can&apos;t think your way out of it.</span>
-        </p>
-
-        <p
           className="surgir max-w-[30rem] text-[clamp(1rem,min(4.3vw,2.5dvh),1.25rem)] leading-snug text-texto/85"
           style={{ animationDelay: "380ms", textWrap: "pretty" }}
         >
